@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a14">
+<title>لوغارو | حومة الظلام</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:title" content="لوغارو | حومة الظلام">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="day0">
+<div id="sky" aria-hidden="true"><div id="moon"></div><div id="stars"></div><div class="eyes e1"></div><div class="eyes e2"></div><div class="eyes e3"></div><div id="embers"></div><div class="fog"></div><div class="fog f2"></div>
+<svg id="town" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 90V60h20V45h14a12 12 0 0 1 24 0h12v20h22V30l6-8 6 8v35h24V50h30a18 18 0 0 1 36 0h16v14h26V38h24v24h20V52a14 14 0 0 1 28 0v12h24V42h22v22h20v-8h26v34z"/></svg></div>
+
+<main>
+<section id="home" class="screen">
+  <div class="hero">
+    <div class="emblem"><img src="icon.svg" alt=""></div>
+    <h1>لوغارو</h1>
+    <p class="sub">حومة الظلام</p>
+    <p class="tag">في الليل... حتّى صاحبك ينجّم يكون ذيب</p>
+    <ul class="feats"><li>5 – 18 لاعب</li><li>24 دور</li><li>ميكرو مباشر</li><li>راوي بشري</li></ul>
+    <button class="link" id="guide">الأدوار وقوانين اللعبة</button>
+  </div>
+  <div class="home-cards">
+    <div class="panel play">
+      <label class="lbl" for="name">شنوّا اسمك؟</label>
+      <input id="name" maxlength="16" placeholder="اسمك" autocomplete="nickname">
+      <div class="sep"><span>غرفة جديدة</span></div>
+      <input id="pass" maxlength="20" placeholder="مود باس (فارغ = مفتوحة للكل)" autocomplete="off">
+      <button class="btn main big" id="create">اعمل غرفة</button>
+      <div class="sep"><span>عندك كود؟</span></div>
+      <div class="row"><input id="code" maxlength="4" placeholder="CODE" autocapitalize="characters" dir="ltr"><button class="btn" id="join">ادخل</button></div>
+    </div>
+    <div class="panel" id="roomsPanel">
+      <div class="head"><h3>الغرف المحلولة</h3><button class="mini" id="refresh">تحديث ↻</button></div>
+      <div id="rooms"><p class="hint">نلوّجو...</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="game" class="screen" hidden>
+  <header class="topbar">
+    <button class="chip" id="roomCode" title="انسخ الكود"></button>
+    <div id="phaseName"></div>
+    <div id="clock"><span id="timer"></span></div>
+  </header>
+
+  <div class="arena">
+    <div id="narrator">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path class="hood" d="M32 4C16 8 9 24 9 40l-4 20h54l-4-20C55 24 48 8 32 4z"/><ellipse cx="32" cy="34" rx="14" ry="17" fill="#05060b"/><circle class="eye" cx="26" cy="31" r="2.3"/><circle class="eye" cx="38" cy="31" r="2.3"/><ellipse class="mouth" cx="32" cy="42" rx="5" ry="1.2"/></svg>
+      <div><b id="narrName">عمّ الراوي</b><p id="narrText" aria-live="polite">استنّى صحابك...</p></div>
+    </div>
+
+    <div class="stage">
+      <div class="table" id="table">
+        <div id="center"><div id="flame" aria-hidden="true"><i></i><i></i><i></i></div><b id="cTitle"></b><span id="cSub"></span></div>
+        <svg id="votes" aria-hidden="true"></svg>
+        <div id="players"></div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div id="action" class="panel" hidden></div>
+      <div id="lobby" class="panel" hidden>
+        <div class="row hostrow" id="hostBtns"><button class="btn main big" id="start">ابدا اللعبة</button><button class="btn" id="addBot">+ بوت</button></div>
+        <div class="row tools"><button class="btn" id="copyCode">انسخ الكود</button><button class="btn" id="shareLink">ابعث الرابط</button></div>
+        <p class="hint" id="passInfo" hidden></p>
+        <div class="sep"><span>الراوي</span></div>
+        <p class="hint" id="narrInfo"></p>
+        <div class="row"><button class="btn" id="beNarr"></button></div>
+        <div class="sep"><span>أدوار الطرح</span></div>
+        <div id="roleCfg"></div>
+      </div>
+      <div id="boss" class="panel" hidden>
+    <h3>🎙 إنت الراوي</h3>
+    <p class="hint">حلّ الميكرو واحكي، ولا ابعث كلام يظهر للاعبين في وسط الشاشة.</p>
+    <button class="btn main wide" id="next"></button>
+    <div id="bossWait"></div>
+    <h4>السيناريو الحاضر</h4>
+    <div id="bossScript"></div>
+    <h4>ولا اكتب كلامك</h4>
+    <textarea id="sayText" maxlength="300" rows="3" placeholder="اكتب هنا..."></textarea>
+    <div class="row"><select id="sayFx" aria-label="المؤثّر"><option value="none">من غير مؤثّر</option><option value="heart">توتّر</option><option value="thunder">رعد</option><option value="wolf">مخالب</option><option value="poison">سمّ</option><option value="shot">طلقة</option><option value="dawn">صباح</option></select><button class="btn" id="sayBtn">ابعث</button></div>
+    <h4>شنوّا صاير</h4>
+    <div id="bossLog"></div>
+  </div>
+    </div>
+  </div>
+
+  <footer class="dock">
+    <button id="micBtn" class="fab" aria-pressed="false"></button>
+    <button id="soundBtn" class="fab" aria-label="الصوت"></button>
+    <button id="cardBtn" class="btn main">🂠 كارطتي</button>
+    <button id="menuBtn" class="fab" aria-label="الغرفة والخروج"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button id="guide2" class="fab" aria-label="القوانين"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7v.5"/><path d="M12 18v.01"/></svg></button>
+  </footer>
+</section>
+</main>
+
+<div id="banner" aria-hidden="true"><b></b><span></span></div>
+<div id="modal" hidden><div id="modalBody"></div></div>
+<div id="cine" hidden aria-live="assertive"><div id="fx"></div><div id="cineBox"><div id="victimCard"></div><p id="cineText"></p></div>
+  <div id="cineNav"><div id="cineBar"><i></i></div><div class="row"><button class="btn" id="cineSkip">تعدّي الكل</button><button class="btn main" id="cineNext">التالي ◀</button></div><small id="cineCount"></small></div></div>
+<div id="vignette"></div>
+<div id="toast" role="status"></div>
+<div id="audios"></div>
+<script src="net.js"></script>
+<script src="roles.js"></script>
+<script src="voice.js"></script>
+<script src="cine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
